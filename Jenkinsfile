@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -5,38 +6,44 @@ pipeline {
 
         stage('Checkout') {
             steps {
+                echo 'Downloading Java project from GitHub'
                 checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                echo 'Compiling Java application'
+                bat 'javac Main.java'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                echo 'Testing Java application'
+                bat 'java Main'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                echo 'Running Java application'
+                bat 'java Main'
             }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully'
+            echo 'Java CI Pipeline completed successfully'
         }
 
         failure {
-            echo 'CI Pipeline failed'
+            echo 'Java CI Pipeline failed'
+        }
+
+        always {
+            echo 'Pipeline execution completed'
         }
     }
 }
