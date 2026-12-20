@@ -6,7 +6,6 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading Java project from GitHub'
                 checkout scm
             }
         }
@@ -20,14 +19,13 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Testing Java application'
+                echo 'Executing automated tests'
                 bat 'java Main'
             }
         }
 
         stage('Run Application') {
             steps {
-                echo 'Running Java application'
                 bat 'java Main'
             }
         }
@@ -40,10 +38,6 @@ pipeline {
 
         failure {
             echo 'Java CI Pipeline failed'
-        }
-
-        always {
-            echo 'Pipeline execution completed'
         }
     }
 }
