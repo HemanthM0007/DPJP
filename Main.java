@@ -1,39 +1,39 @@
 
-import org.junit.Test;
-import static org.junit.Assert.*;
-
 public class Main {
 
     // Application code
-    public static int add(int a, int b) {
+    static int add(int a, int b) {
         return a + b;
     }
 
-    public static int subtract(int a, int b) {
+    static int subtract(int a, int b) {
         return a - b;
     }
 
-    public static int multiply(int a, int b) {
+    static int multiply(int a, int b) {
         return a * b;
     }
 
     // Automated test cases
-    public static class TestCalculator {
+    static void testAdd() {
+        if (add(20, 20) == 40)
+            System.out.println("Addition Test: PASSED");
+        else
+            System.out.println("Addition Test: FAILED");
+    }
 
-        @Test
-        public void testAdd() {
-            assertEquals(40, add(20, 20));
-        }
+    static void testSubtract() {
+        if (subtract(30, 10) == 20)
+            System.out.println("Subtraction Test: PASSED");
+        else
+            System.out.println("Subtraction Test: FAILED");
+    }
 
-        @Test
-        public void testSubtract() {
-            assertEquals(20, subtract(30, 10));
-        }
-
-        @Test
-        public void testMultiply() {
-            assertEquals(20, multiply(5, 4));
-        }
+    static void testMultiply() {
+        if (multiply(5, 4) == 20)
+            System.out.println("Multiplication Test: PASSED");
+        else
+            System.out.println("Multiplication Test: FAILED");
     }
 
     // Main application
@@ -45,5 +45,10 @@ public class Main {
         System.out.println("Subtraction: " + subtract(30, 10));
         System.out.println("Multiplication: " + multiply(5, 4));
 
+        System.out.println("\nExecuting Automated Tests...\n");
+
+        testAdd();
+        testSubtract();
+        testMultiply();
     }
 }
